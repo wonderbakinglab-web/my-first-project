@@ -1,0 +1,33 @@
+:root {
+  --wood-color: #d7b592;
+  --paper-color: #fdfdfd;
+  --marker-green: #a8df8e;
+  --marker-yellow: #fceea7;
+  --pen-black: #2c2c2c;
+  --font-hand: 'Nanum Pen Script', cursive;
+  --font-title: 'Gamja Flower', cursive;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #222;
+  /* Dark background for letterboxing */
+  font-family: var(--font-hand);
+  overflow: hidden;
+  /* Prevent scrollbars */
+  color: var(--pen-black);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+#root {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}

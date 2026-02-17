@@ -1,0 +1,138 @@
+/* Fullscreen Responsive Container */
+.sketchbook-container {
+    position: relative;
+    width: 100%;
+    max-width: 177.78vh;
+    /* 16/9 * 100vh to prevent getting too wide */
+    aspect-ratio: 16/9;
+    max-height: 100vh;
+    background-image: url('/assets/original_design.jpg?v=fixed');
+    background-size: cover;
+    /* Cover ensures it fills the aspect-ratio box */
+    background-repeat: no-repeat;
+    background-position: center;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+}
+
+.week-container {
+    position: relative;
+    width: 100%;
+    max-width: 177.78vh;
+    aspect-ratio: 16/9;
+    max-height: 100vh;
+    background-image: url('/assets/week_selection.jpg?v=fixed');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+}
+
+.ppt-container {
+    position: relative;
+    width: 100%;
+    max-width: 177.78vh;
+    aspect-ratio: 16/9;
+    max-height: 100vh;
+    background-image: url('/assets/ppt_selection.png?v=fixed2');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+}
+
+.sketchbook-binding {
+    display: none;
+}
+
+.page {
+    display: none;
+}
+
+/* Invisible Click Areas */
+.click-area {
+    position: absolute;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.0);
+    border-radius: 10px;
+    transition: background 0.2s;
+    z-index: 10;
+}
+
+.click-area:hover {
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+}
+
+/* PPT Area - Left Green Note */
+.area-ppt {
+    top: 42%;
+    left: 23%;
+    width: 25%;
+    height: 35%;
+    transform: rotate(-1deg);
+}
+
+/* Quiz Area - Right Yellow Note */
+.area-quiz {
+    top: 42%;
+    left: 52%;
+    width: 25%;
+    height: 35%;
+    transform: rotate(1deg);
+}
+
+/* Landscape Alert Overlay */
+.landscape-alert {
+    display: none;
+    /* Hidden by default */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.9);
+    color: white;
+    z-index: 9999;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.landscape-icon {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    animation: rotate-phone 2s infinite ease-in-out;
+}
+
+.landscape-text {
+    font-family: var(--font-title);
+    font-size: 1.5rem;
+    line-height: 1.4;
+}
+
+@keyframes rotate-phone {
+
+    0%,
+    10% {
+        transform: rotate(0deg);
+    }
+
+    40%,
+    60% {
+        transform: rotate(-90deg);
+    }
+
+    90%,
+    100% {
+        transform: rotate(0deg);
+    }
+}
+
+/* Show alert only on portrait screens that are mobile-sized */
+@media screen and (orientation: portrait) and (max-width: 1024px) {
+    .landscape-alert {
+        display: flex;
+    }
+}
